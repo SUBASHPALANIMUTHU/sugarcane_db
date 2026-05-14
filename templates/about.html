@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-10">
+
+    <div class="card rounded-4 shadow-sm">
+      <div class="card-body px-4 px-lg-5 py-4">
+
+        <h2 class="fw-bold mb-3">About the Database</h2>
+
+        <p>
+          The Sugarcane Long-Read Transcriptome Database is a locally developed web-based
+          resource that compiles high-quality transcript sequences from multiple
+          <em>Saccharum</em> cultivars and related species, including
+          Black Cheribon (BC), Co 11015, R570, and <em>Saccharum spontaneum</em> (SP).
+          The platform is designed for fast, interactive exploration of large
+          transcriptome datasets directly through a user-friendly web interface.
+        </p>
+
+        <p>
+          The database supports efficient querying, filtering, visualization,
+          and retrieval of transcript sequences, enabling researchers to explore
+          gene structures, sequence composition, and transcript diversity across
+          elite sugarcane hybrids and their progenitor species.
+        </p>
+
+        <hr class="my-4">
+
+        <h5 class="fw-semibold mb-2">Plant Material</h5>
+
+        <p>
+          Three sugarcane genotypes were used in this study:
+          Co 11015 (a commercial sugarcane hybrid),
+          Black Cheribon (<em>Saccharum officinarum</em>),
+          and <em>Saccharum spontaneum</em> (accession Coimbatore).
+          These progenitors were selected based on their importance in the
+          breeding programs of modern commercial sugarcane hybrids.
+        </p>
+
+        <p>
+          Leaf and stem tissues of Co 11015 and <em>Saccharum spontaneum</em>
+          were collected from research fields at ICAR–Sugarcane Breeding Institute,
+          Coimbatore. Leaf and stem tissues of
+          <em>Saccharum officinarum</em> (Black Cheribon) were collected from the
+          ICAR–SBI Research Station, Kannur, Kerala, at 12 months after planting.
+        </p>
+
+        <p>
+          Leaf samples were pooled from three biological replicates, while stem
+          samples were collected from top, middle, and bottom internodes of three
+          biological replicates and pooled together prior to sequencing.
+        </p>
+
+        <hr class="my-4">
+
+        <h5 class="fw-semibold mb-2">Local BLAST Integration</h5>
+
+        <p>
+          A local BLAST (Basic Local Alignment Search Tool) module has been
+          integrated into the Sugarcane Transcriptome Database to enable rapid
+          sequence similarity searches against the institute-curated
+          transcriptome dataset. This allows users to identify homologous
+          transcripts, assess sequence similarity, and directly link BLAST hits
+          to detailed transcript records within the database.
+        </p>
+
+        <hr class="my-4">
+
+        <h5 class="fw-semibold mb-3">Key Features</h5>
+
+        <ul class="mb-3">
+          <li>
+            <strong>Full-Length Transcript Coverage:</strong>
+            Generated using long-read Iso-Seq Sequel II sequencing, the database
+            provides accurate full-length transcript sequences without assembly,
+            enabling precise characterization of transcript isoforms, alternative
+            splicing events, and gene models.
+          </li>
+
+          <li>
+            <strong>Diverse Genetic Representation:</strong>
+            Transcriptomes are sequenced from:
+            <ul>
+              <li>Sugarcane hybrid cultivar Co 11015, representing elite commercial germplasm;</li>
+              <li><em>Saccharum spontaneum</em>, a highly polyploid wild species with rich allelic diversity;</li>
+              <li><em>Saccharum officinarum</em>, the domesticated high-sucrose progenitor.</li>
+            </ul>
+          </li>
+
+          <li>
+            <strong>Comprehensive Functional Annotation:</strong>
+            Transcripts are annotated with gene ontology (GO) terms, protein
+            domains (Pfam), enzyme codes (EC), and mapped to reference metabolic
+            pathways, enabling functional insights into biological processes such
+            as sucrose metabolism, stress responses, and development.
+          </li>
+
+          <li>
+            <strong>Alternative Splicing and Isoform Catalog:</strong>
+            The database contains a detailed catalog of transcript isoforms for
+            each genotype, revealing extensive alternative splicing patterns that
+            contribute to phenotypic diversity and complex regulatory networks.
+          </li>
+
+          <li>
+            <strong>High-Confidence Transcripts:</strong>
+            Quality filtering and redundancy reduction steps ensure retention of
+            high-confidence full-length transcripts supported by multiple reads
+            and robust consensus sequences.
+          </li>
+
+          <li>
+            <strong>Comparative Transcriptomics:</strong>
+            Enables cross-genotype comparisons to identify conserved and divergent
+            gene expression patterns, structural variants, and genotype-specific
+            isoforms across hybrid and parental species.
+          </li>
+        </ul>
+
+        <hr class="my-4">
+
+        <h5 class="fw-semibold mb-3">Applications</h5>
+
+        <ul class="mb-3">
+          <li>
+            <strong>Functional Genomics:</strong>
+            Facilitates gene discovery, expression profiling, and characterization
+            of gene families associated with sucrose accumulation, biomass
+            production, and stress tolerance.
+          </li>
+
+          <li>
+            <strong>Molecular Breeding:</strong>
+            Provides molecular markers and candidate gene targets for trait
+            improvement in sugarcane breeding programs.
+          </li>
+
+          <li>
+            <strong>Systems Biology:</strong>
+            Supports network analysis and integration with proteomics and
+            metabolomics datasets to model regulatory pathways.
+          </li>
+
+          <li>
+            <strong>Genome Annotation:</strong>
+            Supplements genome assemblies of sugarcane and related species with
+            accurate exon–intron structures and transcript models.
+          </li>
+        </ul>
+
+        <hr class="my-4">
+
+        <h5 class="fw-semibold mb-2">Access and Data Organization</h5>
+
+        <p>
+          The database is structured to enable easy access to:
+        </p>
+
+        <ul>
+          <li>Full-length transcript sequences (FASTA format)</li>
+          <li>Isoform clusters and consensus sequences</li>
+          <li>Functional annotation datasets</li>
+          <li>Expression profiles across tissues and developmental stages</li>
+          <li>Cross-species orthologous relationships</li>
+        </ul>
+
+        <p>
+          Each transcript entry is indexed with a unique identifier and linked to
+          associated metadata, including genotype, tissue origin, sequencing
+          quality metrics, and annotation confidence scores.
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

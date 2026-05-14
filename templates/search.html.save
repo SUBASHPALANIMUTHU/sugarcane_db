@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-4">
+  <h2 class="fw-bold mb-1">
+    <i class="bi bi-search me-2"></i> Search transcripts
+  </h2>
+  <p class="text-muted mb-0">
+    Filter by header/gene ID/description, cultivar, GC content, and sequence length.
+  </p>
+</div>
+
+<form method="get" class="card card-body mb-4 rounded-4 shadow-sm">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label fw-semibold">
+        Header / Gene / ID / Description
+      </label>
+      <input type="text" name="query" class="form-control"
+             placeholder="e.g., XP_, CAD, gene name, or description words"
+             value="{{ query }}">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">
+        Cultivar / Species
+      </label>
+      <select class="form-select" name="cultivar">
+        <option value="">All cultivars</option>
+        {% for cv in cultivars %}
+          <option value="{{ cv }}" {% if cultivar == cv %}selected{% endif %}>
+            {{ cv }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">Min GC (%)</label>
+      <input type="number" step="0.1" name="min_gc"
+             class="form-control" value="{{ min_gc }}">
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">Max GC (%)</label>
+      <input type="number" step="0.1" name="max_gc"
+             class="form-control" value="{{ max_gc }}">
+    </div>
+  </div>
+
+  <div class="row g-3 align-items-end mt-1">
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">Min length (bp)</label>
+      <input type="number" name="min_len" class="form-control" value="{{ min_len }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label fw-semibold">Max length (bp)</label>
+      <input type="number" name="max_len" class="form-control" value="{{ max_len }}">
+    </div>
+
+    <div class="col-md-4 mt-3 mt-md-0">
+      <button type="submit" class="btn btn-success btn-lg mt-1">
+        <i class="bi bi-funnel me-2"></i> Apply filters
+      </button>
+    </div>
+  </div>
+</form>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <p class="mb-0 text-muted">
+    {{ "{:,}".format(total_results or 0 ) }} transcripts found.
+  </p>
+  {% if total_results %}
+    <p class="mb-0 text-muted small">
+      Page {{ page }} of {{ total_pages or 1 }}
+    </p>
+  {% endif %}
+</div>
+
+<form method="post" action="{{ url_for('download_selected') }}">
+  <div class="card rounded-4 shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 40px;">
+              <!-- header for checkboxes -->
+            </th>
+            <th>Header</th>
+            <th>Cultivar</th>
+            <th class="text-end">Length (bp)</th>
+            <th class="text-end">GC (%)</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if results %}
+            {% for row in results %}
+              {% set rid, header, cv, length, gc = row %}
+              <tr>
+                <td class="text-center">
+                  <input type="checkbox" name="ids" value="{{ rid }}">
+                </td>
+                <td class="text-wrap">
+                  <a href="{{ url_for('transcript_view', tid=rid) }}"
+                     class="link-primary text-decoration-none">
+                    {{ header }}
+                  </a>
+                </td>
+                <td>{{ cv }}</td>
+                <td class="text-end">{{ length }}</td>
+                <td class="text-end">
+                  {{ "%.2f" | format(gc or 0) }}
+                </td>
+                <td class="text-center">
+                  <a class="btn btn-sm btn-outline-success"
+                     href="{{ url_for('download_fasta', tid=rid) }}">
+                    <i class="bi bi-download me-1"></i> FASTA
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">
+                No transcripts match the current filters.
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {% if results %}
+    <div class="mt-3 d-flex justify-content-between align-items-center">
+      <button type="submit" class="btn btn-outline-success btn-sm">
+        <i class="bi bi-download me-1"></i> Download selected as FASTA
+      </button>
+    </div>
+ref="{{ url_for('download_filtered',
+       query=query,
+      cultivar=cultivar,
+gc=min_gc,
+     max_gc=max_gc,
+in_len=min_len,
+        max_len=max_len) }}"
+class="btn btn-outline-success ms-2"
+l filtered
+a>
+</form>
+pages > 1 %}
+"pagination">
+  {% if page > 1 %}
+  <a href="{{ url_for('searcltivar=cultivar) }}">Prev</a>
+ {% for p in range(page_statpage_end + 1) %}
+{% endblock %}{% endblock %}% endblock %}{% endblock %}{% endblock %}{% endblock %}

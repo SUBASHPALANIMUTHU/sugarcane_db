@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% else %}
+
+<h3>{{ record.header }}</h3>
+<p><strong>Cultivar:</strong> {{ record.cultivar }}</p>
+<p><strong>Length:</strong> {{ record.length }} bp</p>
+<p><strong>GC Content:</strong> {{ record.gc_content }}%</p>
+
+<div class="card p-3 shadow-sm">
+    <pre style="white-space: pre-wrap; font-size: 0.9rem;">{{ record.sequence }}</pre>
+</div>
+
+{% endif %}
+
+{% endblock %}

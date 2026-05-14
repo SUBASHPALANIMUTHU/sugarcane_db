@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+  <h3>BLAST Search (Sugarcane Transcriptome)</h3>
+
+  {% if disabled %}
+    <div class="alert alert-info">
+      BLAST service is temporarily unavailable.
+    </div>
+  {% else %}
+
+  <form method="post">
+    <label class="form-label">Paste nucleotide sequence</label>
+    <textarea name="sequence" rows="8" class="form-control"
+      placeholder="Paste FASTA or raw sequence here">{{ sequence }}</textarea>
+
+    <button class="btn btn-success mt-3">Run BLAST</button>
+  </form>
+
+  {% if results %}
+    <hr>
+    <h5>Top Matches</h5>
+    <table class="table table-sm table-bordered">
+      <thead>
+        <tr>
+          <th>Hit ID</th>
+          <th>% Identity</th>
+          <th>Length</th>
+          <th>E-value</th>
+          <th>Bit score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>
+             <a href="{{ url_for('blast_hit', header=r.id) }}">
+                {{ r.id }}
+             </a>
+          </td>
+          <td>{{ r.pident }}</td>
+          <td>{{ r.length }}</td>
+          <td>{{ r.evalue }}</td>
+          <td>{{ r.bitscore }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% endif %}
+</div>
+
+{% endblock %}

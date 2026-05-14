@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4 align-items-center mb-4">
+  <div class="col-lg-7">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-sm"
+         style="background: linear-gradient(135deg,#4b6e39,#6a8f4c); color:white;">
+      <h1 class="display-6 fw-bold mb-3 text-white">
+      SLRTdb: Long-Read Transcriptome Resource for Sugarcane
+      </h1>
+      <p class="lead text-light mb-4">
+        This comprehensive transcriptome database represents a high-quality, full-length transcript sequence resource generated from the sugarcane hybrid cultivar Co 11015, wild species Saccharum spontaneum, and ancestral species Saccharum officinarum using PacBio Iso-Seq Sequel II long-read sequencing technology. The database captures the complete spectrum of expressed transcripts across these genotypes, providing an unprecedented view of transcript diversity, alternative splicing, and gene structure in complex polyploid sugarcane genomes.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('search') }}" class="btn btn-light btn-lg">
+          <i class="bi bi-search me-2"></i> Explore Sequences
+        </a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg">
+          <i class="bi bi-info-circle me-2"></i> Learn More
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="hero-side p-3 p-md-4 rounded-4 shadow-sm text-center bg-white">
+      <!-- Sugarcane Image Slider -->
+      <div id="sugarcaneCarousel" class="carousel slide carousel-fade mb-3" data-bs-ride="carousel">
+        <div class="carousel-inner rounded-4 shadow-sm">
+          {% for n in [1,2,3,4,5,6] %}
+          <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/sugarcane' ~ n ~ '.jpg') }}"
+                 class="d-block w-100 slider-img">
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <p class="mb-1 text-muted">Current database size</p>
+      <h2 class="fw-bold mb-0">
+        {{ "{:,}".format(stats.total_transcripts | int) }} transcripts
+      </h2>
+
+<!-- Cultivar Information Carousel -->
+<div id="cultivarCarousel" class="carousel slide mt-3" data-bs-ride="carousel" data-bs-interval="3500">
+  <div class="carousel-inner text-center">
+
+    <!-- Co 11015 -->
+    <div class="carousel-item active">
+      <div class="border rounded-3 p-3 bg-white">
+        <h6 class="fw-bold mb-2">Co 11015</h6>
+        <p class="small mb-1">Improved commercial clone developed through hybridization</p>
+        <p class="small mb-1">Combines high biomass and sucrose traits</p>
+        <p class="small mb-0">Valuable material for genomic and breeding studies</p>
+      </div>
+    </div>
+
+    <!-- Saccharum officinarum -->
+    <div class="carousel-item">
+      <div class="border rounded-3 p-3 bg-white">
+        <h6 class="fw-bold mb-2">Saccharum officinarum</h6>
+        <p class="small mb-1">Major sucrose-accumulating progenitor of cultivated sugarcane</p>
+        <p class="small mb-1">Contributes genes for high sugar yield and quality</p>
+        <p class="small mb-0">Limited stress and disease tolerance</p>
+      </div>
+    </div>
+
+    <!-- Saccharum spontaneum -->
+    <div class="carousel-item">
+      <div class="border rounded-3 p-3 bg-white">
+        <h6 class="fw-bold mb-2">Saccharum spontaneum</h6>
+        <p class="small mb-1">Wild progenitor providing abiotic and biotic stress resistance</p>
+        <p class="small mb-1">Source of genes for vigour, ratooning, and adaptability</p>
+        <p class="small mb-0">Low sucrose, high fiber content</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Total transcripts</p>
+      <h3 class="fw-bold mb-0">
+        {{ "{:,}".format(stats.total_transcripts | int) }}
+      </h3>
+       <p class="small text-muted mb-0 mt-1">
+        Currently available in this Database
+      </p> 
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Average length</p>
+      <h3 class="fw-bold mb-0">
+        {{ "{:,}".format((stats.avg_length or 0) | int) }} bp
+      </h3>
+      <p class="small text-muted mb-0 mt-1">
+        Range: {{ stats.min_length }} – {{ stats.max_length }} bp
+      </p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <!-- NO h-100 HERE so it won't over-extend -->
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Average GC content</p>
+      <h3 class="fw-bold mb-0">
+        {{ "%.2f" | format(stats.avg_gc or 0) }}%
+      </h3>
+       <p class="small text-muted mb-0 mt-1">
+        Calculated per transcript, across all cultivars.
+      </p>
+    </div>
+  </div>
+</div>
+      
+       <!-- Sugarcane Progenitors & Hybrid Section -->
+<div class="container-fluid my-5 px-0">
+
+  <div class="text-center mb-3">
+    <h4 class="fw-semibold">
+      Genetic Background of Sugarcane Transcriptome Resources
+    </h4>
+    <p class="text-muted small">
+      Progenitor species and commercial hybrid used in this database
+    </p>
+  </div>
+
+  <img
+    src="{{ url_for('static', filename='img/sugarcane_progenitors.png') }}"
+    alt="Sugarcane progenitor species and hybrid"
+    class="img-fluid w-100"
+    style="
+      max-height: 380px;
+      object-fit: contain;
+      background-color: #ffffff;
+    "
+  >
+</div>
+
+<div class="row g-4 mb-5">
+  <div class="col-lg-8">
+    <div class="card rounded-4 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-bar-chart-line me-2"></i>
+            Transcripts per cultivar
+          </h5>
+          <span class="badge bg-success-subtle text-success-emphasis">
+            {{ stats.cultivar_stats | length }} cultivars
+          </span>
+        </div>
+        <canvas id="cultivarChart" height="140"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card rounded-4 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-3">
+          <i class="bi bi-activity me-2"></i>
+          Quick summary
+        </h5>
+        <ul class="list-unstyled mb-0">
+          {% for cv, count, avg_gc in stats.cultivar_stats %}
+            <li class="mb-2">
+              <span class="fw-semibold">{{ cv }}</span><br>
+              <span class="small text-muted">
+                {{ "{:,}".format(count) }} transcripts ·
+                {{ "%.1f" | format(avg_gc or 0) }}% mean GC
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row text-center mt-4">
+  <div class="col">
+    <h5>{{ usage.site_visits }}</h5>
+    <small class="text-muted">Total Visits</small>
+  </div>
+  <div class="col">
+    <h5>{{ usage.search_queries }}</h5>
+    <small class="text-muted">Searches</small>
+  </div>
+  <div class="col">
+    <h5>{{ usage.blast_runs }}</h5>
+    <small class="text-muted">BLAST Runs</small>
+  </div>
+  <div class="col">
+    <h5>{{ usage.fasta_downloads }}</h5>
+    <small class="text-muted">FASTA Downloads</small>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  const cultivarLabels = {{ stats.chart.labels | tojson }};
+  const cultivarCounts = {{ stats.chart.counts | tojson }};
+  const cultivarAvgGC   = {{ stats.chart.avg_gc | tojson }};
+
+  const ctx = document.getElementById('cultivarChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: cultivarLabels,
+        datasets: [
+          {
+            label: 'Transcripts',
+            data: cultivarCounts,
+            yAxisID: 'y',
+          },
+          {
+            label: 'Mean GC (%)',
+            data: cultivarAvgGC,
+            type: 'line',
+            yAxisID: 'y1',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        interaction: { mode: 'index', intersect: false },
+        stacked: false,
+        plugins: {
+          legend: { display: true },
+        },
+        scales: {
+          y: {
+            position: 'left',
+            title: { display: true, text: 'Transcripts' }
+          },
+          y1: {
+            position: 'right',
+            grid: { drawOnChartArea: false },
+            title: { display: true, text: 'Mean GC (%)' }
+          }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

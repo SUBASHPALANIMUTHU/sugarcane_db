@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SLRT Database Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap (already used in your project) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    /* 🌱 Sugarcane themed background */
+    body.login-body {
+      min-height: 100vh;
+      background: linear-gradient(
+        135deg,
+        #e8f5e9 0%,
+        #c8e6c9 40%,
+        #a5d6a7 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* 🌾 Login card */
+    .login-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 32px 30px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 🍃 Decorative sugarcane stripe */
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(
+        to right,
+        #2e7d32,
+        #66bb6a,
+        #2e7d32
+      );
+    }
+
+    /* 🌾 Icon */
+    .login-icon {
+      text-align: center;
+      font-size: 38px;
+      margin-bottom: 6px;
+    }
+
+    /* Title */
+    .login-title {
+      text-align: center;
+      font-weight: 700;
+      color: #1b5e20;
+      margin-bottom: 2px;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #4e7c50;
+      margin-bottom: 22px;
+    }
+
+    /* Inputs */
+    .form-control {
+      border-radius: 8px;
+    }
+
+    .form-control:focus {
+      border-color: #66bb6a;
+      box-shadow: 0 0 0 0.15rem rgba(102, 187, 106, 0.35);
+    }
+
+    /* Login button */
+    .login-btn {
+      background: linear-gradient(
+        135deg,
+        #2e7d32,
+        #43a047
+      );
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4);
+    }
+
+    /* Footer */
+    .login-footer {
+      text-align: center;
+      font-size: 11px;
+      color: #5f7f66;
+      margin-top: 18px;
+    }
+    /* Floating logo container */
+    .logo-float {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 120px;
+      opacity: 0.9;
+      animation: floatLogo 4s ease-in-out infinite;
+    }
+
+    /* Left & right positioning */
+    .logo-left {
+      left: 150px;
+    }
+
+    .logo-right {
+      right: 150px;
+      animation-delay: 2s; /* slight offset */
+    }
+
+    /* Logo image */
+    .logo-float img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Floating animation */
+    @keyframes floatLogo {
+      0%   { transform: translateY(-50%) translateY(0); }
+      50%  { transform: translateY(-50%) translateY(-10px); }
+      100% { transform: translateY(-50%) translateY(0); }
+    }
+
+    /* Hide logos on small screens */
+    @media (max-width: 768px) {
+      .logo-float {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="login-body">
+<!-- ICAR Logo (Left) -->
+<div class="logo-float logo-left">
+  <img src="{{ url_for('static', filename='logos/icar.png') }}" alt="ICAR Logo">
+</div>
+
+<!-- SBI Logo (Right) -->
+<div class="logo-float logo-right">
+  <img src="{{ url_for('static', filename='logos/sbi.png') }}" alt="SBI Logo">
+</div>
+  <div class="login-card">
+
+    <div class="login-icon">🌾</div>
+
+    <h4 class="login-title">SLRT Database</h4>
+    <p class="login-subtitle">
+      Authorized Institute Access Only
+    </p>
+
+    {% if error %}
+      <div class="alert alert-danger py-2 text-center">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="post">
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Username</label>
+        <input
+          type="text"
+          name="username"
+          class="form-control"
+          placeholder="Enter institute username"
+          required
+        >
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Password</label>
+        <input
+          type="password"
+          name="password"
+          class="form-control"
+          placeholder="Enter password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn login-btn w-100">
+        Login
+      </button>
+
+    </form>
+
+    <div class="login-footer">
+      ICAR – Sugarcane Breeding Institute<br>
+      Internal Research Database
+    </div>
+
+  </div>
+
+</body>
+</html>

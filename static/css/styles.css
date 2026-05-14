@@ -1,0 +1,13 @@
+body {
+  background-color: #f5f6fa;
+}
+
+.cultivar-card {
+  border-left: 4px solid #0d6efd;
+}
+
+.profile-photo {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}

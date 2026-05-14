@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4>BLAST Results</h4>
+
+{% if hits %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Hit ID</th>
+      <th>E-value</th>
+      <th>Identity (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for h in hits %}
+    <tr>
+      <td>
+        <a href="{{ url_for('blast_hit', header=h.id) }}">
+          {{ h.id }}
+        </a>
+      </td>
+      <td>{{ h.evalue }}</td>
+      <td>{{ h.identity }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No hits found.</p>
+{% endif %}
+
+{% endblock %}

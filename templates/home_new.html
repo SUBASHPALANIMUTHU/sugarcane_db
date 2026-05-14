@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="row g-4 align-items-center mb-4">
+
+  <div class="col-lg-7">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-sm"
+         style="background: linear-gradient(135deg,#4b6e39,#6a8f4c); color:white;">
+
+      <h1 class="display-6 fw-bold mb-3">
+        Sugarcane Transcriptome Database
+      </h1>
+
+      <p class="lead text-light mb-4">
+        High-throughput transcript sequences from multiple sugarcane cultivars.
+      </p>
+
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('search') }}" class="btn btn-light btn-lg">
+          <i class="bi bi-search me-2"></i> Explore Sequences
+        </a>
+        <a href="{{ url_for('about') }}" class="btn btn-outline-light btn-lg">
+          <i class="bi bi-info-circle me-2"></i> Learn More
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="p-3 p-md-4 rounded-4 shadow-sm text-center bg-white">
+
+      <!-- Image Slider -->
+      <div id="sugarcaneCarousel" class="carousel slide carousel-fade mb-3"
+           data-bs-ride="carousel">
+        <div class="carousel-inner rounded-4 shadow-sm">
+          {% for n in [1,2,3,4,5,6] %}
+          <div class="carousel-item {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/sugarcane' ~ n ~ '.jpg') }}"
+                 class="d-block w-100 slider-img"
+                 style="height:180px; object-fit:cover;">
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <p class="mb-1 text-muted">Current database size</p>
+
+      <h2 class="fw-bold mb-0">
+        {{ "{:,}".format(stats.total_transcripts) }} transcripts
+      </h2>
+
+      <p class="mt-2 mb-0 text-success fw-semibold">
+        {{ "%.1f"|format(stats.avg_gc) }}% mean GC ·
+        {{ "{:,}".format(stats.avg_length|int) }} bp avg length
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ========= STATISTICS CARDS ========= -->
+<div class="row g-4 mb-4">
+
+  <div class="col-md-4">
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Total transcripts</p>
+      <h3 class="fw-bold">{{ "{:,}".format(stats.total_transcripts) }}</h3>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Average length</p>
+      <h3 class="fw-bold">{{ "{:,}".format(stats.avg_length|int) }} bp</h3>
+      <p class="small text-muted">Range: {{ stats.min_length }}–{{ stats.max_length }} bp</p>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card rounded-4 p-3 shadow-sm bg-white">
+      <p class="text-muted small mb-1">Mean GC content</p>
+      <h3 class="fw-bold">{{ "%.2f"|format(stats.avg_gc) }}%</h3>
+      <p class="small text-muted">Calculated across all transcripts.</p>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ========= CULTIVAR CHART ========= -->
+<div class="row g-4 mb-5">
+
+  <div class="col-lg-8">
+    <div class="card rounded-4 shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title mb-2">
+          <i class="bi bi-bar-chart-line me-2"></i>
+          Transcripts per cultivar
+        </h5>
+
+        <canvas id="cultivarChart" height="140"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card rounded-4 shadow-sm h-100">
+      <div class="card-body">
+        <h5 class="card-title mb-3">
+          <i class="bi bi-activity me-2"></i> Quick Summary
+        </h5>
+
+        <ul class="list-unstyled mb-0">
+          {% for cv, count, avg_gc in stats.cultivar_stats %}
+          <li class="mb-2">
+            <span class="fw-semibold">{{ cv }}</span><br>
+            <span class="small text-muted">
+              {{ "{:,}".format(count) }} transcripts · {{ "%.1f"|format(avg_gc) }}% GC
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const labels = {{ stats.chart.labels | tojson }};
+  const counts = {{ stats.chart.counts | tojson }};
+  const avg_gc = {{ stats.chart.avg_gc | tojson }};
+
+  new Chart(document.getElementById('cultivarChart'), {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: 'Transcripts', data: counts, yAxisID: 'y' },
+        { label: 'Mean GC (%)', data: avg_gc, type: 'line', yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        y: { position: 'left', title: { display: true, text: 'Transcripts' } },
+        y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'GC (%)' } }
+      }
+    }
+  });
+</script>
+{% endblock %}
